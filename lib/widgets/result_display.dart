@@ -5,20 +5,16 @@ class ResultDisplay extends StatelessWidget {
   final OcrResult? result;
   final bool isProcessing;
   final String statusMessage;
-  final String stableText;
 
   const ResultDisplay({
     super.key,
     required this.result,
     required this.isProcessing,
     required this.statusMessage,
-    this.stableText = '',
   });
 
   @override
   Widget build(BuildContext context) {
-    final displayText = stableText.isNotEmpty ? stableText : result?.text ?? '';
-
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
@@ -44,11 +40,13 @@ class ResultDisplay extends StatelessWidget {
               children: [
                 // 인식된 숫자
                 Text(
-                  displayText.isEmpty ? '—' : displayText,
+                  result?.text.isEmpty ?? true
+                      ? '—'
+                      : result!.text,
                   style: TextStyle(
                     fontSize: 36,
                     fontWeight: FontWeight.w700,
-                    color: displayText.isNotEmpty
+                    color: result != null && result!.text.isNotEmpty
                         ? const Color(0xFF00E5FF)
                         : Colors.white38,
                     letterSpacing: 3,
